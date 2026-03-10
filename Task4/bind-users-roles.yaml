@@ -1,0 +1,41 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developer-binding
+  namespace: development
+subjects:
+  - kind: User
+    name: dev-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: developer-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: support-binding
+  namespace: development
+subjects:
+  - kind: User
+    name: support-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: support-viewer-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: analyst-binding
+  namespace: development
+subjects:
+  - kind: User
+    name: analyst-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: analyst-viewer-role
+  apiGroup: rbac.authorization.k8s.io
