@@ -1,0 +1,17 @@
+@startuml Context
+title "Context diagram - Prop Development"
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Собственник", "Пользуется фукнциями умного дома")
+System_Boundary(c1, "PropDevelopment") {
+    System(heatingSystem, "Mobile App", "Мобильные приложения для собственников")
+}
+
+System_Ext(devices, "Бизнес-парнер", "Управление домофоном и шлагбаумом")
+
+
+Rel(user, heatingSystem, "Uses")
+Rel(heatingSystem, devices, "Uses")
+
+@enduml

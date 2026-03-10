@@ -1,0 +1,39 @@
+@startuml
+
+actor User
+
+participant "Mobile App\nPropDevelopment" as App
+participant "Backend\nPropDevelopment" as Backend
+participant "Auth Server\nPropDevelopment" as Auth
+participant "SmartHome Platform\nPartner" as SmartHome
+participant "Device" as Device
+
+User -> App: Команда
+
+App -> Auth: Аутентификация (OIDC login)
+
+Auth -> App: JWT
+
+App -> Backend: POST /device/some-command \nAuthorization: Bearer JWT
+
+Backend -> Auth: Валидациия JWT \nи прав пользователя
+
+Auth -> Backend: Ok
+
+Backend -> SmartHome: POST /devices/{id}/some-command \nOIDC JWT
+
+SmartHome -> Auth: Валидация JWT \nи прав пользователя
+
+Auth -> SmartHome: Ok
+
+SmartHome -> Device: RPC call
+
+Device -> SmartHome: Result
+
+SmartHome -> Backend: Webhook event
+
+Backend -> App: Ответ
+
+App -> User: Ответ
+
+@enduml
